@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login </title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="https://cloudflare.com">
+  <style>
+    :root {
+      --bg-obsidian: #111315;
+      --bg-slate: #1A1D21;
+      --scout-emerald: #1E4D3B;
+      --scout-emerald-hover: #27634C;
+      --titan-crimson: #8B1E24;
+      --card-surface: #F7F5F0;
+      --text-dark: #18181B;
+      --text-muted: #71717A;
+      --border-subtle: #D4D4D8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-obsidian);
+      background-image: 
+        radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(30, 77, 59, 0.35), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card-surface);
+      border-radius: 14px;
+      padding: 34px 30px 28px;
+      box-shadow: 
+        0 20px 45px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .login-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 
+        0 24px 50px rgba(0, 0, 0, 0.7),
+        0 0 20px rgba(30, 77, 59, 0.35);
+    }
+
+    .login-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.35rem;
+      letter-spacing: 2px;
+      text-align: center;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+      line-height: 1;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border-bottom: 1.5px solid var(--border-subtle);
+      transition: border-color 0.25s ease;
+    }
+
+    .input-wrapper::after {
+      content: '';
+      position: absolute;
+      bottom: -1.5px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--scout-emerald);
+      transition: width 0.3s ease;
+    }
+
+    .input-wrapper:focus-within::after {
+      width: 100%;
+    }
+
+    .input-wrapper i.field-icon {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      width: 24px;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .input-wrapper:focus-within i.field-icon {
+      color: var(--scout-emerald);
+      transform: scale(1.1);
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 9px 26px 9px 2px;
+      font-size: 0.86rem;
+      color: var(--text-dark);
+      background: transparent;
+    }
+
+    .input-wrapper input::placeholder {
+      color: #A1A1AA;
+      font-size: 0.84rem;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 2px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    .toggle-pw:hover {
+      color: var(--text-dark);
+    }
+
+    .forgot-row {
+      text-align: right;
+      margin-top: -8px;
+      margin-bottom: 22px;
+    }
+
+    .forgot-row a {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .forgot-row a:hover {
+      color: var(--titan-crimson);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--scout-emerald), #143629);
+      color: #FFFFFF;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 1.8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 16px rgba(30, 77, 59, 0.35);
+    }
+
+    .btn-login:hover {
+      background: linear-gradient(135deg, var(--scout-emerald-hover), var(--scout-emerald));
+      transform: translateY(-1.5px);
+      box-shadow: 0 10px 20px rgba(30, 77, 59, 0.45);
+    }
+
+    .btn-login:active {
+      transform: scale(0.98);
+    }
+
+    .social-section {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .social-section p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .social-circles {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .social-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .social-circle:hover {
+      transform: translateY(-4px) scale(1.08);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .social-fb {
+      background-color: #1877F2;
+      color: #FFFFFF;
+    }
+
+    .social-x {
+      background-color: #0F1419;
+    }
+
+    .social-google {
+      background-color: #FFFFFF;
+      border: 1px solid #E4E4E7;
+    }
+
+    .social-circle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .signup-footer {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .signup-footer p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .signup-footer a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 1.4px;
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .signup-footer a:hover {
+      color: var(--titan-crimson);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      text-align: center;
+      display: none;
+      background-color: rgba(30, 77, 59, 0.1);
+      color: var(--scout-emerald);
+      font-weight: 500;
+      border: 1px solid rgba(30, 77, 59, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <h1 class="login-title">LOGIN</h1>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <div class="input-wrapper">
+          <i class="fa fa-user-o field-icon" aria-hidden="true"></i>
+          <input type="text" id="username" placeholder="Type your username" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <i class="fa fa-lock field-icon" aria-hidden="true"></i>
+          <input type="password" id="password" placeholder="Type your password" required>
+          <i class="fa fa-eye toggle-pw" id="togglePw" title="Show/Hide Password"></i>
+        </div>
+      </div>
+
+      <div class="forgot-row">
+        <a href="#" id="forgotLink">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn-login" id="loginBtn">LOGIN</button>
+
+      <div class="status-msg" id="statusMsg"></div>
+    </form>
+
+    <div class="social-section">
+      <p>Or Sign Up Using</p>
+      <div class="social-circles">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-circle social-fb" title="Login with Facebook">
+          <svg viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+          </svg>
+        </a>
+
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-circle social-x" title="Login with X">
+          <svg viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+
+        <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="social-circle social-google" title="Login with Google">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="signup-footer">
+      <p>Or Sign Up Using</p>
+      <a href="#signup" id="signUpLink">SIGN UP</a>
+    </div>
+  </div>
+
+  <script>
